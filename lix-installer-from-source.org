@@ -8,7 +8,7 @@ can
 #+begin_example
 git clone https://git.lix.systems/lix-project/lix
 cd lix
-nix build .#hydraJobs.binaryTarball.x86_64-linux
+nix build .#nix.passthru.binaryTarball
 #+end_example
 
 * build the installer
