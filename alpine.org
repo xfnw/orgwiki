@@ -76,3 +76,48 @@ Executing syslinux-6.04_pre1-r19.trigger
 ,* /boot is device /dev/sda1
 OK: 418.4 MiB in 212 packages
 #+end_example
+
+* user services
+if you want user services to start on boot, you'll need to set up a
+system service to do that
+#+begin_example
+ln -s /etc/init.d/user /etc/init.d/user.xfnw
+rc-update add user.xfnw
+rc-service user.xfnw start
+#+end_example
+
+alternatively, there is some pam stuff if you do not like lingering
+
+** ssh-agent
+create the ~ssh-agent~ user service and stick it into
+~.config/rc/init.d/~
+#+begin_src sh :tangle .config/rc/init.d/ssh-agent
+#!/sbin/openrc-run
+
+name="ssh agent"
+description="agent for keeping ssh keys unlocked"
+
+supervisor=supervise-daemon
+command="/usr/bin/ssh-agent"
+command_args="-D -a $SSH_AUTH_SOCK"
+
+depend() {
+	reexport SSH_AUTH_SOCK
+}
+#+end_src
+
+for the env var it'll need some config that goes into
+~.config/rc/conf.d/~
+#+begin_src sh :tangle .config/rc/conf.d/ssh-agent
+export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
+#+end_src
+
+enable and start it with
+#+begin_example
+rc-update -U add ssh-agent
+rc-service -U ssh-agent start
+#+end_example
+
+then you'll need to set ~SSH_AUTH_SOCK~ in your session, eg exporting
+it in your shell configuration or using ~rc-environ -U~ to get the
+user service's reëxport
