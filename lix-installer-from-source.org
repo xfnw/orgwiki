@@ -12,7 +12,7 @@ nix build .#nix.passthru.binaryTarball
 #+end_example
 
 * build the installer
-its a nice lil static binary
+it's a nice lil static binary
 #+begin_example
 git clone https://git.lix.systems/lix-project/lix-installer
 cd lix-installer

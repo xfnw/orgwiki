@@ -15,7 +15,7 @@ no ip domain-lookup
 #+end_example
 
 ** ipv6
-its as if they realized how ridiculous some of the syntax was, decided
+it's as if they realized how ridiculous some of the syntax was, decided
 to fix it when implementing ipv6, and then were too afraid of breaking
 backwards compatibility to fix the ipv4 syntax as well. now there are
 two, completely different, methods of doing everything, and you need

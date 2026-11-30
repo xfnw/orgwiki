@@ -22,7 +22,7 @@ not automatically get pulled in by ~docs~
 [2022-10-08 Sat]: this has been bothering me for like a year, i
 finally found the solution by accident today...
 
-if its stuck with the default pointer and never changes (ie when
+if it's stuck with the default pointer and never changes (ie when
 hovering over text), you are probably missing a video driver. if using
 intel graphics, the package is ~xf86-video-intel~
 
