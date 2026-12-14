@@ -1,0 +1,36 @@
+#+TITLE: unlock browser.nova.enabled on firefox
+
+continuing its quest to force everyone to use the awful
+make-everything-round theme, mozilla has seen how many people decided
+to turn off the ~browser.nova.enabled~ about:config option, and
+instead of having any introspection about why people might want to do
+that, they have instead decided to lock the option on.
+
+anyways, here's how to still turn it off anyways, [[https://www.reddit.com/r/firefox/comments/1ygfrr0/guide_how_to_unlock_and_disable_the_new_firefox/][stolen from this
+reddit post]]:
+
+#+begin_chat hi
+this assumes that firefox is installed to ~/usr/lib/firefox~. if it is
+not, eg if you're using nixos or something, have fun i guess
+#+end_chat
+
+make a ~autoconfig.js~ file in ~/usr/lib/firefox/defaults/pref~ and
+put this in it
+#+begin_src javascript :tangle /usr/lib/firefox/defaults/pref/autoconfig.js
+//
+pref("general.config.filename", "mozilla.cfg");
+pref("general.config.obscure_value", 0);
+#+end_src
+
+#+begin_chat vulpine/eepy
+yes, the ~//~ is required. no idea why, but it does not work without it...
+#+end_chat
+
+then make a ~mozilla.cfg~ in ~/usr/lib/firefox~ with
+#+begin_src javascript :tangle /usr/lib/firefox/mozilla.cfg
+//
+unlockPref("browser.nova.enabled");
+#+end_src
+
+once you restart firefox, it'll be unlocked and you can turn the
+option off
