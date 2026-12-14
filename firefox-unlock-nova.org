@@ -6,8 +6,8 @@ to turn off the ~browser.nova.enabled~ about:config option, and
 instead of having any introspection about why people might want to do
 that, they have instead decided to lock the option on.
 
-anyways, here's how to still turn it off anyways, [[https://www.reddit.com/r/firefox/comments/1ygfrr0/guide_how_to_unlock_and_disable_the_new_firefox/][stolen from this
-reddit post]]:
+anyways, here's how to still turn it off, [[https://www.reddit.com/r/firefox/comments/1ygfrr0/guide_how_to_unlock_and_disable_the_new_firefox/][stolen from this reddit
+post]]:
 
 #+begin_chat hi
 this assumes that firefox is installed to ~/usr/lib/firefox~. if it is
