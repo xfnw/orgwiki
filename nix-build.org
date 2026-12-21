@@ -30,3 +30,8 @@ own version of ~callPackage~
 nix-build -E "(import <nixpkgs> {}).python3Packages.callPackage ./default.nix {}"
 #+end_example
 
+* narinfo negative caching
+sometimes nix will not substitute stuff that is on a binary cache
+because it remembers it previously not being there. that's the narinfo
+negative cache stuff. you can ~--narinfo-cache-negative-ttl 0~ to make
+it stop
