@@ -1,0 +1,16 @@
+#+TITLE: lavfi test cards
+
+my favorite test card-ish things in ffmpeg. these can be used with ~-f
+lavfi -i <name>~
+
+* testsrc2
+some colors, some animated stuff, a timestamp, and a frame counter!
+
+* testsrc
+some colors and a timestamp
+
+* mptestsrc
+cycles between various test animated stuff
+
+* smptebars
+the classic test card look
